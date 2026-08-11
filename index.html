@@ -1,0 +1,1581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>BANKY | Professional Support</title>
+
+  <meta name="description" content="BANKY Professional Support - Jobs, digital support, customer service and online assistance.">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --dark: #0f172a;
+      --dark2: #1e293b;
+      --light: #f8fafc;
+      --white: #ffffff;
+      --gray: #64748b;
+      --border: #e2e8f0;
+      --success: #22c55e;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--light);
+      color: var(--dark);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button {
+      font-family: inherit;
+    }
+
+    /* ================= HEADER ================= */
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .navbar {
+      max-width: 1200px;
+      margin: auto;
+      height: 75px;
+      padding: 0 25px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 26px;
+      font-weight: 900;
+      color: var(--primary);
+      letter-spacing: 1px;
+    }
+
+    .logo span {
+      color: var(--dark);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+      align-items: center;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-weight: 600;
+      color: var(--dark2);
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--primary);
+    }
+
+    .menu-btn {
+      display: none;
+      border: none;
+      background: transparent;
+      font-size: 30px;
+      cursor: pointer;
+    }
+
+    /* ================= PAGES ================= */
+
+    .page {
+      display: none;
+      min-height: calc(100vh - 75px);
+      animation: fadeIn 0.4s ease;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 80px 25px;
+    }
+
+    /* ================= HOME ================= */
+
+    .hero {
+      min-height: calc(100vh - 75px);
+      display: flex;
+      align-items: center;
+      background:
+        linear-gradient(135deg, #eff6ff, #ffffff 50%, #dbeafe);
+    }
+
+    .hero-grid {
+      max-width: 1200px;
+      width: 100%;
+      margin: auto;
+      padding: 60px 25px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 8px 15px;
+      background: #dbeafe;
+      color: var(--primary-dark);
+      border-radius: 30px;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(45px, 7vw, 78px);
+      line-height: 1.05;
+      margin-bottom: 25px;
+    }
+
+    .hero h1 span {
+      color: var(--primary);
+    }
+
+    .hero p {
+      color: var(--gray);
+      font-size: 19px;
+      max-width: 650px;
+      margin-bottom: 30px;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 23px;
+      border-radius: 10px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      font-weight: 700;
+      transition: 0.3s;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: white;
+    }
+
+    .btn-outline:hover {
+      background: var(--primary);
+      color: white;
+    }
+
+    .hero-card {
+      background: white;
+      padding: 40px;
+      border-radius: 25px;
+      box-shadow: 0 20px 60px rgba(15,23,42,0.12);
+      text-align: center;
+    }
+
+    .profile-circle {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      margin: 0 auto 20px;
+      background: linear-gradient(135deg, #2563eb, #60a5fa);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      font-size: 50px;
+      font-weight: 900;
+    }
+
+    .hero-card h2 {
+      margin-bottom: 8px;
+    }
+
+    .hero-card p {
+      font-size: 15px;
+      margin: auto;
+    }
+
+    /* ================= PAGE HEADER ================= */
+
+    .page-header {
+      background: var(--dark);
+      color: white;
+      padding: 80px 25px;
+      text-align: center;
+    }
+
+    .page-header h1 {
+      font-size: clamp(40px, 6vw, 65px);
+      margin-bottom: 15px;
+    }
+
+    .page-header p {
+      max-width: 700px;
+      margin: auto;
+      color: #cbd5e1;
+      font-size: 18px;
+    }
+
+    /* ================= ABOUT ================= */
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .about-box {
+      background: white;
+      padding: 35px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    }
+
+    .about-box h2 {
+      margin-bottom: 15px;
+    }
+
+    .about-box p {
+      color: var(--gray);
+      margin-bottom: 15px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2,1fr);
+      gap: 15px;
+      margin-top: 25px;
+    }
+
+    .stat {
+      padding: 20px;
+      background: #eff6ff;
+      border-radius: 15px;
+      text-align: center;
+    }
+
+    .stat strong {
+      display: block;
+      color: var(--primary);
+      font-size: 30px;
+    }
+
+    /* ================= SERVICES ================= */
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .section-title h2 {
+      font-size: 42px;
+      margin-bottom: 10px;
+    }
+
+    .section-title p {
+      color: var(--gray);
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .card {
+      background: white;
+      padding: 32px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 15px 40px rgba(15,23,42,0.1);
+    }
+
+    .icon {
+      width: 55px;
+      height: 55px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #dbeafe;
+      color: var(--primary);
+      border-radius: 15px;
+      font-size: 25px;
+      margin-bottom: 20px;
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+      font-size: 21px;
+    }
+
+    .card p {
+      color: var(--gray);
+      margin-bottom: 20px;
+    }
+
+    /* ================= SOCIAL ================= */
+
+    .social-grid {
+      max-width: 850px;
+      margin: auto;
+      display: grid;
+      gap: 20px;
+    }
+
+    .social-card {
+      background: white;
+      padding: 25px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .social-info {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .social-icon {
+      width: 55px;
+      height: 55px;
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 23px;
+      font-weight: bold;
+    }
+
+    .tiktok {
+      background: #111827;
+    }
+
+    .instagram {
+      background: linear-gradient(135deg,#f97316,#db2777,#7c3aed);
+    }
+
+    .whatsapp {
+      background: #22c55e;
+    }
+
+    /* ================= CONTACT ================= */
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 40px;
+    }
+
+    .contact-card {
+      background: white;
+      padding: 35px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+    }
+
+    .contact-item {
+      display: flex;
+      gap: 15px;
+      margin: 25px 0;
+      align-items: flex-start;
+    }
+
+    .contact-item .icon {
+      min-width: 50px;
+      width: 50px;
+      height: 50px;
+      margin: 0;
+    }
+
+    .contact-item h3 {
+      margin-bottom: 4px;
+    }
+
+    .contact-item p {
+      color: var(--gray);
+    }
+
+    .contact-form {
+      display: grid;
+      gap: 18px;
+    }
+
+    .contact-form input,
+    .contact-form textarea,
+    .contact-form select {
+      width: 100%;
+      padding: 15px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 16px;
+      outline: none;
+    }
+
+    .contact-form textarea {
+      min-height: 160px;
+      resize: vertical;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus,
+    .contact-form select:focus {
+      border-color: var(--primary);
+    }
+
+    /* ================= CTA ================= */
+
+    .cta {
+      background: linear-gradient(135deg,#2563eb,#1d4ed8);
+      color: white;
+      padding: 70px 25px;
+      text-align: center;
+    }
+
+    .cta h2 {
+      font-size: 40px;
+      margin-bottom: 15px;
+    }
+
+    .cta p {
+      color: #dbeafe;
+      margin-bottom: 25px;
+    }
+
+    .cta .btn {
+      background: white;
+      color: var(--primary);
+    }
+
+    /* ================= FOOTER ================= */
+
+    footer {
+      background: var(--dark);
+      color: white;
+      padding: 50px 25px 25px;
+    }
+
+    .footer-grid {
+      max-width: 1200px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 40px;
+    }
+
+    footer h3 {
+      margin-bottom: 15px;
+    }
+
+    footer p,
+    footer a {
+      color: #94a3b8;
+    }
+
+    footer a:hover {
+      color: white;
+    }
+
+    .footer-links {
+      display: grid;
+      gap: 10px;
+    }
+
+    .copyright {
+      max-width: 1200px;
+      margin: 40px auto 0;
+      padding-top: 20px;
+      border-top: 1px solid #334155;
+      color: #64748b;
+      text-align: center;
+    }
+
+    /* ================= MOBILE ================= */
+
+    @media (max-width: 850px) {
+
+      .menu-btn {
+        display: block;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 75px;
+        left: 0;
+        width: 100%;
+        background: white;
+        display: none;
+        flex-direction: column;
+        padding: 25px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .nav-links.show {
+        display: flex;
+      }
+
+      .hero-grid,
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cards {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+
+      .container {
+        padding: 55px 18px;
+      }
+
+      .hero-grid {
+        padding: 45px 18px;
+      }
+
+      .hero {
+        min-height: auto;
+      }
+
+      .hero h1 {
+        font-size: 45px;
+      }
+
+      .hero p {
+        font-size: 17px;
+      }
+
+      .hero-card {
+        padding: 30px 20px;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      .social-card {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .social-card .btn {
+        width: 100%;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .buttons {
+        flex-direction: column;
+      }
+
+      .buttons .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+
+<header>
+  <nav class="navbar">
+
+    <a href="#home" class="logo" onclick="showPage('home')">
+      BANKY<span>.</span>
+    </a>
+
+    <button class="menu-btn" onclick="toggleMenu()">
+      ☰
+    </button>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home" onclick="showPage('home')">Home</a></li>
+      <li><a href="#about" onclick="showPage('about')">About</a></li>
+      <li><a href="#services" onclick="showPage('services')">Services</a></li>
+      <li><a href="#social" onclick="showPage('social')">Social</a></li>
+      <li><a href="#contact" onclick="showPage('contact')">Contact</a></li>
+    </ul>
+
+  </nav>
+</header>
+
+
+<!-- ================= HOME PAGE ================= -->
+
+<section id="home" class="page active">
+
+  <div class="hero">
+
+    <div class="hero-grid">
+
+      <div>
+
+        <span class="badge">
+          ✨ Professional Online Support
+        </span>
+
+        <h1>
+          Welcome to <span>BANKY</span>
+        </h1>
+
+        <p>
+          Professional online support, digital assistance and customer-focused
+          services designed to help people move forward with confidence.
+        </p>
+
+        <div class="buttons">
+
+          <a class="btn btn-primary"
+             href="#services"
+             onclick="showPage('services')">
+            Explore Services →
+          </a>
+
+          <a class="btn btn-outline"
+             href="#contact"
+             onclick="showPage('contact')">
+            Contact Us
+          </a>
+
+        </div>
+
+      </div>
+
+
+      <div class="hero-card">
+
+        <div class="profile-circle">
+          B
+        </div>
+
+        <h2>BANKY</h2>
+
+        <p>
+          Professional Support & Digital Services
+        </p>
+
+        <br>
+
+        <button class="btn btn-primary"
+                onclick="showPage('about')">
+          View Profile
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <div class="container">
+
+    <div class="section-title">
+      <h2>What We Offer</h2>
+      <p>Simple, professional and reliable online support.</p>
+    </div>
+
+    <div class="cards">
+
+      <div class="card">
+        <div class="icon">💼</div>
+        <h3>Job Support</h3>
+        <p>
+          Get guidance and support for online work and opportunities.
+        </p>
+        <button class="btn btn-outline"
+                onclick="showPage('services')">
+          Learn More
+        </button>
+      </div>
+
+      <div class="card">
+        <div class="icon">💬</div>
+        <h3>Customer Support</h3>
+        <p>
+          Professional communication and customer assistance.
+        </p>
+        <button class="btn btn-outline"
+                onclick="showPage('services')">
+          Learn More
+        </button>
+      </div>
+
+      <div class="card">
+        <div class="icon">📱</div>
+        <h3>Digital Support</h3>
+        <p>
+          Assistance with online platforms and digital services.
+        </p>
+        <button class="btn btn-outline"
+                onclick="showPage('services')">
+          Learn More
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <div class="cta">
+
+    <h2>Ready to Get Started?</h2>
+
+    <p>
+      Contact BANKY today and let's discuss how we can help you.
+    </p>
+
+    <button class="btn"
+            onclick="showPage('contact')">
+      Contact BANKY →
+    </button>
+
+  </div>
+
+</section>
+
+
+<!-- ================= ABOUT PAGE ================= -->
+
+<section id="about" class="page">
+
+  <div class="page-header">
+
+    <h1>About BANKY</h1>
+
+    <p>
+      Learn more about our professional support and digital services.
+    </p>
+
+  </div>
+
+  <div class="container">
+
+    <div class="about-grid">
+
+      <div class="about-box">
+
+        <h2>Who We Are</h2>
+
+        <p>
+          BANKY is focused on providing professional online support,
+          digital assistance and customer-focused services.
+        </p>
+
+        <p>
+          Our goal is to make online services easier to understand
+          and easier to access.
+        </p>
+
+        <p>
+          We believe that everyone deserves clear communication,
+          reliable assistance and professional service.
+        </p>
+
+        <button class="btn btn-primary"
+                onclick="showPage('contact')">
+          Work With Us
+        </button>
+
+      </div>
+
+
+      <div class="about-box">
+
+        <h2>Our Focus</h2>
+
+        <div class="stats">
+
+          <div class="stat">
+            <strong>01</strong>
+            Professional
+          </div>
+
+          <div class="stat">
+            <strong>02</strong>
+            Reliable
+          </div>
+
+          <div class="stat">
+            <strong>03</strong>
+            Friendly
+          </div>
+
+          <div class="stat">
+            <strong>04</strong>
+            Digital
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- ================= SERVICES PAGE ================= -->
+
+<section id="services" class="page">
+
+  <div class="page-header">
+
+    <h1>Our Services</h1>
+
+    <p>
+      Professional services designed for online support and digital needs.
+    </p>
+
+  </div>
+
+  <div class="container">
+
+    <div class="section-title">
+
+      <h2>Choose a Service</h2>
+
+      <p>
+        Select the service that matches what you need.
+      </p>
+
+    </div>
+
+
+    <div class="cards">
+
+      <div class="card">
+
+        <div class="icon">💼</div>
+
+        <h3>Job Support</h3>
+
+        <p>
+          Support with understanding online job opportunities,
+          applications and digital work.
+        </p>
+
+        <button class="btn btn-primary"
+                onclick="openWhatsApp('Hello BANKY, I need help with job support.')">
+          Get Support
+        </button>
+
+      </div>
+
+
+      <div class="card">
+
+        <div class="icon">💬</div>
+
+        <h3>Customer Service</h3>
+
+        <p>
+          Professional customer communication and support assistance.
+        </p>
+
+        <button class="btn btn-primary"
+                onclick="openWhatsApp('Hello BANKY, I need customer support.')">
+          Get Support
+        </button>
+
+      </div>
+
+
+      <div class="card">
+
+        <div class="icon">📱</div>
+
+        <h3>Digital Assistance</h3>
+
+        <p>
+          Help navigating online platforms, websites and digital tools.
+        </p>
+
+        <button class="btn btn-primary"
+                onclick="openWhatsApp('Hello BANKY, I need digital assistance.')">
+          Get Support
+        </button>
+
+      </div>
+
+
+      <div class="card">
+
+        <div class="icon">🌐</div>
+
+        <h3>Social Media</h3>
+
+        <p>
+          Connect with BANKY through our social media platforms.
+        </p>
+
+        <button class="btn btn-primary"
+                onclick="showPage('social')">
+          Visit Socials
+        </button>
+
+      </div>
+
+
+      <div class="card">
+
+        <div class="icon">📞</div>
+
+        <h3>Personal Support</h3>
+
+        <p>
+          Speak directly with us about your specific request.
+        </p>
+
+        <button class="btn btn-primary"
+                onclick="showPage('contact')">
+          Contact Us
+        </button>
+
+      </div>
+
+
+      <div class="card">
+
+        <div class="icon">⭐</div>
+
+        <h3>Professional Help</h3>
+
+        <p>
+          Tell us what you need and we'll direct you to the right option.
+        </p>
+
+        <button class="btn btn-primary"
+                onclick="showPage('contact')">
+          Start Now
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- ================= SOCIAL PAGE ================= -->
+
+<section id="social" class="page">
+
+  <div class="page-header">
+
+    <h1>Connect With BANKY</h1>
+
+    <p>
+      Follow us and stay connected through our social platforms.
+    </p>
+
+  </div>
+
+  <div class="container">
+
+    <div class="social-grid">
+
+
+      <!-- TIKTOK -->
+
+      <div class="social-card">
+
+        <div class="social-info">
+
+          <div class="social-icon tiktok">
+            ♪
+          </div>
+
+          <div>
+
+            <h3>TikTok</h3>
+
+            <p>
+              Follow us on TikTok
+            </p>
+
+          </div>
+
+        </div>
+
+        <a class="btn btn-primary"
+           href="https://www.tiktok.com/@.rt2200"
+           target="_blank">
+          Open TikTok
+        </a>
+
+      </div>
+
+
+      <!-- INSTAGRAM -->
+
+      <div class="social-card">
+
+        <div class="social-info">
+
+          <div class="social-icon instagram">
+            ◎
+          </div>
+
+          <div>
+
+            <h3>Instagram</h3>
+
+            <p>
+              Follow BANKY on Instagram
+            </p>
+
+          </div>
+
+        </div>
+
+        <a class="btn btn-primary"
+           href="https://www.instagram.com/bankyjobsupport/"
+           target="_blank">
+          Open Instagram
+        </a>
+
+      </div>
+
+
+      <!-- WHATSAPP -->
+
+      <div class="social-card">
+
+        <div class="social-info">
+
+          <div class="social-icon whatsapp">
+            ☎
+          </div>
+
+          <div>
+
+            <h3>WhatsApp</h3>
+
+            <p>
+              Chat with BANKY directly
+            </p>
+
+          </div>
+
+        </div>
+
+        <button class="btn btn-primary"
+                onclick="openWhatsApp('Hello BANKY, I found your website and I would like to know more.')">
+          Open WhatsApp
+        </button>
+
+      </div>
+
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- ================= CONTACT PAGE ================= -->
+
+<section id="contact" class="page">
+
+  <div class="page-header">
+
+    <h1>Contact BANKY</h1>
+
+    <p>
+      Have a question or need support? Get in touch with us.
+    </p>
+
+  </div>
+
+  <div class="container">
+
+    <div class="contact-grid">
+
+
+      <!-- CONTACT INFORMATION -->
+
+      <div class="contact-card">
+
+        <h2>Let's Talk</h2>
+
+        <p>
+          Choose any of the options below to contact us.
+        </p>
+
+
+        <div class="contact-item">
+
+          <div class="icon">
+            💬
+          </div>
+
+          <div>
+
+            <h3>WhatsApp</h3>
+
+            <p>08124513670</p>
+
+          </div>
+
+        </div>
+
+
+        <div class="contact-item">
+
+          <div class="icon">
+            📱
+          </div>
+
+          <div>
+
+            <h3>Social Media</h3>
+
+            <p>Follow BANKY online.</p>
+
+          </div>
+
+        </div>
+
+
+        <button class="btn btn-primary"
+                onclick="openWhatsApp('Hello BANKY, I would like to contact you.')">
+          Chat on WhatsApp
+        </button>
+
+      </div>
+
+
+      <!-- FORM -->
+
+      <div class="contact-card">
+
+        <h2>Send a Message</h2>
+
+        <br>
+
+        <form class="contact-form"
+              onsubmit="sendMessage(event)">
+
+          <input
+            type="text"
+            id="name"
+            placeholder="Your name"
+            required
+          >
+
+          <input
+            type="email"
+            id="email"
+            placeholder="Your email"
+            required
+          >
+
+          <select id="service" required>
+
+            <option value="">
+              Select a service
+            </option>
+
+            <option>
+              Job Support
+            </option>
+
+            <option>
+              Customer Support
+            </option>
+
+            <option>
+              Digital Assistance
+            </option>
+
+            <option>
+              Other
+            </option>
+
+          </select>
+
+
+          <textarea
+            id="message"
+            placeholder="Write your message..."
+            required>
+          </textarea>
+
+
+          <button
+            type="submit"
+            class="btn btn-primary">
+            Send Message →
+          </button>
+
+        </form>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+  <div class="footer-grid">
+
+    <div>
+
+      <h3>BANKY.</h3>
+
+      <p>
+        Professional online support and digital assistance.
+      </p>
+
+    </div>
+
+
+    <div>
+
+      <h3>Quick Links</h3>
+
+      <div class="footer-links">
+
+        <a href="#home"
+           onclick="showPage('home')">
+          Home
+        </a>
+
+        <a href="#about"
+           onclick="showPage('about')">
+          About
+        </a>
+
+        <a href="#services"
+           onclick="showPage('services')">
+          Services
+        </a>
+
+        <a href="#social"
+           onclick="showPage('social')">
+          Social
+        </a>
+
+        <a href="#contact"
+           onclick="showPage('contact')">
+          Contact
+        </a>
+
+      </div>
+
+    </div>
+
+
+    <div>
+
+      <h3>Connect</h3>
+
+      <div class="footer-links">
+
+        <a href="https://www.tiktok.com/@.rt2200"
+           target="_blank">
+          TikTok
+        </a>
+
+        <a href="https://www.instagram.com/bankyjobsupport/"
+           target="_blank">
+          Instagram
+        </a>
+
+        <a href="javascript:void(0)"
+           onclick="openWhatsApp('Hello BANKY')">
+          WhatsApp
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <div class="copyright">
+
+    © 2026 BANKY. All Rights Reserved.
+
+  </div>
+
+</footer>
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+  /*
+   * PAGE NAVIGATION
+   * This makes every internal button open a full page section.
+   */
+
+  function showPage(pageId) {
+
+    // Hide every page
+    const pages = document.querySelectorAll(".page");
+
+    pages.forEach(function(page) {
+      page.classList.remove("active");
+    });
+
+
+    // Show selected page
+    const selectedPage = document.getElementById(pageId);
+
+    if (selectedPage) {
+      selectedPage.classList.add("active");
+    }
+
+
+    // Update URL
+    window.location.hash = pageId;
+
+
+    // Scroll to top
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+
+
+    // Close mobile menu
+    document
+      .getElementById("navLinks")
+      .classList.remove("show");
+
+
+    // Update active navigation
+    document
+      .querySelectorAll(".nav-links a")
+      .forEach(function(link) {
+
+        link.classList.remove("active");
+
+        if (link.getAttribute("href") === "#" + pageId) {
+          link.classList.add("active");
+        }
+
+      });
+
+  }
+
+
+  /*
+   * LOAD PAGE FROM URL
+   */
+
+  function loadPage() {
+
+    const page =
+      window.location.hash.replace("#", "") || "home";
+
+    const validPages = [
+      "home",
+      "about",
+      "services",
+      "social",
+      "contact"
+    ];
+
+    if (validPages.includes(page)) {
+      showPage(page);
+    } else {
+      showPage("home");
+    }
+
+  }
+
+
+  /*
+   * MOBILE MENU
+   */
+
+  function toggleMenu() {
+
+    document
+      .getElementById("navLinks")
+      .classList.toggle("show");
+
+  }
+
+
+  /*
+   * WHATSAPP
+   */
+
+  function openWhatsApp(message) {
+
+    const phone = "2348124513670";
+
+    const url =
+      "https://wa.me/" +
+      phone +
+      "?text=" +
+      encodeURIComponent(message);
+
+    window.open(url, "_blank");
+
+  }
+
+
+  /*
+   * CONTACT FORM
+   */
+
+  function sendMessage(event) {
+
+    event.preventDefault();
+
+
+    const name =
+      document.getElementById("name").value;
+
+    const email =
+      document.getElementById("email").value;
+
+    const service =
+      document.getElementById("service").value;
+
+    const message =
+      document.getElementById("message").value;
+
+
+    const whatsappMessage =
+      "Hello BANKY,%0A%0A" +
+      "Name: " + encodeURIComponent(name) +
+      "%0AEmail: " + encodeURIComponent(email) +
+      "%0AService: " + encodeURIComponent(service) +
+      "%0AMessage: " + encodeURIComponent(message);
+
+
+    const phone = "2348124513670";
+
+
+    const url =
+      "https://wa.me/" +
+      phone +
+      "?text=" +
+      whatsappMessage;
+
+
+    window.open(url, "_blank");
+
+  }
+
+
+  /*
+   * INITIAL PAGE
+   */
+
+  window.addEventListener(
+    "load",
+    loadPage
+  );
+
+
+  /*
+   * BACK/FORWARD BUTTON
+   */
+
+  window.addEventListener(
+    "hashchange",
+    loadPage
+  );
+
+</script>
+
+</body>
+</html>
